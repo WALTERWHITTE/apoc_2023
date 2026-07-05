@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant</title>
+</head>
+<body>
+    <h1>Voice Assistant</h1>
+    <p id="output"></p>
+    <button id="toggleButton" onclick="toggleListening()">Toggle Microphone</button>
+
+    <script>
+        const outputElement = document.getElementById('output');
+        const toggleButton = document.getElementById('toggleButton');
+
+        let isListening = false;
+        let recognition;
+
+        function initRecognition() {
+            recognition = new webkitSpeechRecognition() || new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onresult = (event) => {
+                const result = event.results[event.results.length - 1][0].transcript;
+                outputElement.textContent = `You said: ${result}`;
+
+                // Your logic for processing the user's command can go here
+                processCommand(result);
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error', event.error);
+            };
+
+            recognition.onend = () => {
+                if (isListening) {
+                    // Restart the recognition after it ends if still listening
+                    recognition.start();
+                }
+            };
+        }
+
+        function startListening() {
+            isListening = true;
+            recognition.start();
+            outputElement.textContent = 'Listening...';
+            toggleButton.textContent = 'Stop Microphone';
+        }
+
+        function stopListening() {
+            isListening = false;
+            recognition.stop();
+            outputElement.textContent = 'Not listening.';
+            toggleButton.textContent = 'Start Microphone';
+        }
+
+        function toggleListening() {
+            if (isListening) {
+                stopListening();
+            } else {
+                startListening();
+            }
+        }
+
+        function processCommand(command) {
+            // Add your logic for processing different commands here
+            if (command.toLowerCase().includes('hello')) {
+                speak('Hello! How can I help you?');
+            } else if (command.toLowerCase().includes('stop')) {
+                stopListening();
+            }
+        }
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Initialize the recognition when the page loads
+        initRecognition();
+    </script>
+</body>
+</html>

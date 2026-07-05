@@ -1,0 +1,20 @@
+{
+  "name": "apoc-ai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "apoc1.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.18.2",
+    "install": "^0.13.0",
+    "npm": "^10.2.4",
+    "speech-to-text": "^2.9.1",
+    "text-to-speech": "^1.0.10"
+  }
+}

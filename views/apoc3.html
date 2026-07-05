@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant</title>
+</head>
+<body>
+    <h1>Voice Assistant</h1>
+    <div>
+        <p id="userOutput"><strong>User:</strong></p>
+        <p id="aiOutput"><strong>AI:</strong></p>
+    </div>
+    <button id="listenButton" onclick="startListening()">Start Listening</button>
+
+    <script>
+        const userOutputElement = document.getElementById('userOutput');
+        const aiOutputElement = document.getElementById('aiOutput');
+        const listenButton = document.getElementById('listenButton');
+        const recognition = new SpeechRecognition();
+
+        recognition.lang = 'en-US';
+        recognition.interimResults = true;
+
+        recognition.onresult = (event) => {
+            const result = event.results[event.results.length - 1][0].transcript;
+            userOutputElement.textContent = `<strong>User:</strong> ${result}`;
+            processCommand(result);
+        };
+
+        recognition.onerror = (event) => {
+            console.error('Speech recognition error', event.error);
+        };
+
+        function startListening() {
+            recognition.start();
+            userOutputElement.textContent = '<strong>User:</strong> Listening...';
+            listenButton.disabled = true;
+        }
+
+        function processCommand(command) {
+            aiOutputElement.textContent = '<strong>AI:</strong> Processing...';
+            
+            // Simulate some processing time (you can replace this with actual AI logic)
+            setTimeout(() => {
+                aiOutputElement.textContent = `<strong>AI:</strong> You said: "${command}"`;
+                listenButton.disabled = false;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
